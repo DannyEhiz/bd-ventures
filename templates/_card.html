@@ -1,0 +1,5 @@
+<a class="prop rv" href="{{ p.url }}" data-k="{{ p.k }}">
+  <div class="ph"><span class="tag{% if p.gold_tag %} g{% endif %}">{{ p.tag }}</span>{% if p.cover %}<img src="{{ p.cover.url }}"{% if p.cover.srcset %} srcset="{{ p.cover.srcset }}" sizes="(max-width:700px) 86vw, (max-width:1100px) 46vw, 31vw"{% endif %} alt="{{ p.cover.alt or p.title }}" loading="lazy" decoding="async">{% else %}<span class="noimg" aria-hidden="true">BD</span>{% endif %}<span class="view"><svg><use href="#arrow"/></svg></span></div>
+  <div class="info"><div><h3>{{ p.title }}</h3><p class="loc">{{ p.loc }}</p></div>{{ money(p.price) }}</div>
+  {% if p.specs %}<div class="specs">{% for v, l in p.specs %}<span><b>{{ v }}</b>{{ l }}</span>{% endfor %}</div>{% endif %}
+</a>

@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}{% block title %}{{ p.title or 'New project' }}{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><div><a class="crumb" href="/admin/projects">← Completed projects</a><h1>{{ p.title or 'New project' }}</h1></div></div>
+<section class="card">
+  <form method="post" action="/admin/projects/{{ p.id or 0 }}" class="stack">
+    {{ m.csrf_field() }}
+    <div class="grid g3">
+      {{ m.field('title', 'Project name', p.title, attrs='required', cls='span2') }}
+      {{ m.field('year', 'Year completed', p.year) }}
+      {{ m.field('location', 'Location', p.location, hint='e.g. Lekki Phase 1, Lagos') }}
+      {{ m.field('sort', 'Order', p.sort, 'number', 'Lower shows first') }}
+    </div>
+    {{ m.area('summary', 'Short description', p.summary, 3) }}
+    {{ m.check('published', 'Show on website', p.published) }}
+    <div class="savebar"><button class="btn" type="submit">{{ 'Save' if p.id else 'Create project' }}</button></div>
+  </form>
+</section>
+{% if p.id %}
+{{ m.images('project', p.id, photos, 'photo', 'Photos', 'The first photo is the cover on the homepage.') }}
+<form method="post" action="/admin/projects/{{ p.id }}">{{ m.csrf_field() }}<button class="btn danger sm" name="action" value="delete" data-confirm="Delete this project and its photos?">Delete project</button></form>
+{% endif %}
+{% endblock %}

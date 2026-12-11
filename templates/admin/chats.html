@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}{% block title %}Chats{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Chats</h1><p class="sub muted">Every visitor's conversation, saved. Open one to read it and reply: the visitor sees your message in their chat window straight away, or the next time they visit.</p></div>
+  <form class="search" method="get">{% if only %}<input type="hidden" name="only" value="{{ only }}">{% endif %}<input type="search" name="q" value="{{ search }}" placeholder="Search name, phone or message" aria-label="Search chats"></form>
+</div>
+<nav class="tabs">
+  <a href="/admin/chats"{% if not only %} aria-current="page"{% endif %}>All</a>
+  <a href="?only=waiting"{% if only == 'waiting' %} aria-current="page"{% endif %}>Waiting for you{% if counts.chats %} ({{ counts.chats }}){% endif %}</a>
+  <a href="?only=owner"{% if only == 'owner' %} aria-current="page"{% endif %}>Human chats</a>
+  <a href="?only=ai"{% if only == 'ai' %} aria-current="page"{% endif %}>AI chats</a>
+  <a href="?only=leads"{% if only == 'leads' %} aria-current="page"{% endif %}>Became leads</a>
+</nav>
+<section class="card flush" data-live-list>
+  {% include "admin/_inbox.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{# one row per visitor conversation; used by the Chats page and the conversation sidebar #}
+<ul class="inbox" id="inbox">
+{% for r in rows %}
+  <li><a class="ib{% if r.needs_reply %} hot{% endif %}{% if c is defined and c.id == r.id %} on{% endif %}" href="/admin/chats/{{ r.id }}">
+    <span class="av {{ 'own' if r.mode != 'ai' else 'ai' }}">{{ r.initials if r.visitor_name else ('AI' if r.mode == 'ai' else '?') }}{% if r.online %}<i class="dot" title="Online now"></i>{% endif %}</span>
+    <span class="ib-main">
+      <span class="ib-top"><b>{{ r.who }}</b><time datetime="{{ r.updated_at }}" data-ago>{{ r.updated_at[:10] }}</time></span>
+      <span class="ib-msg">{% if r.last_role == 'agent' %}<em>You:</em> {% elif r.last_role == 'assistant' %}<em>AI:</em> {% endif %}{{ (r.last_msg or 'No message yet')[:120] }}</span>
+      <span class="ib-tags">
+        {% if r.needs_reply %}<span class="pill st-requested">Waiting for you</span>
+        {% elif r.mode == 'human' %}<span class="pill st-confirmed">Human chat</span>
+        {% elif r.mode == 'waiting' %}<span class="pill st-requested">Human chat</span>
+        {% else %}<span class="pill">AI chat</span>{% endif %}
+        {% if r.lead_id %}<span class="pill gold">Lead</span>{% endif %}
+        {% if r.visitor_contact %}<small class="muted">{{ r.visitor_contact }}</small>{% endif %}
+      </span>
+    </span>
+  </a></li>
+{% else %}
+  <li class="ib-empty">No conversations{% if only %} here{% endif %} yet.</li>
+{% endfor %}
+</ul>

@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}{% block title %}Testimonials{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Client testimonials</h1></div>
+<p class="muted">Shown on the homepage once at least one is published. Only use real words from real clients, with their permission.</p>
+<div class="cols">
+  <section class="card">
+    <div class="card-h"><h2>{{ 'Edit testimonial' if t else 'Add a testimonial' }}</h2>{% if t %}<a href="/admin/testimonials">+ New instead</a>{% endif %}</div>
+    <form method="post" action="/admin/testimonials" enctype="multipart/form-data" class="stack">
+      {{ m.csrf_field() }}{% if t %}<input type="hidden" name="id" value="{{ t.id }}">{% endif %}
+      {{ m.field('name', 'Client name', t.name if t else '', attrs='required', hint='e.g. Mrs. Adaeze O. (initials are fine)') }}
+      {{ m.field('detail', 'Detail', t.detail if t else '', hint='e.g. Bought a home in Lekki, 2025') }}
+      {{ m.area('quote', 'Their words', t.quote if t else '', 5) }}
+      <div class="grid g3">
+        {{ m.select('rating', 'Stars', {'': 'None', '5': '★★★★★', '4': '★★★★', '3': '★★★'}, (t.rating|string) if t and t.rating else '') }}
+        {{ m.field('sort', 'Order', t.sort if t else 0, 'number') }}
+        <label class="f"><span>Photo (optional)</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+      </div>
+      {{ m.check('published', 'Show on website', t.published if t else 1) }}
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </section>
+  <section class="card">
+    <div class="card-h"><h2>All testimonials <small>{{ rows|length }}</small></h2></div>
+    {% if rows %}<ul class="tlist">
+      {% for r in rows %}<li>
+        {% if r.photo_url %}<img src="{{ r.photo_url }}" alt="">{% endif %}
+        <div><b>{{ r.name }}</b> {% if not r.published %}{{ m.pill('Hidden', 'warn') }}{% endif %}<br><small class="muted">{{ r.detail }}</small><p>“{{ r.quote[:160] }}{% if r.quote|length > 160 %}…{% endif %}”</p>
+        <a class="small" href="?edit={{ r.id }}">Edit</a>
+        <form method="post" action="/admin/testimonials" class="inline">{{ m.csrf_field() }}<input type="hidden" name="id" value="{{ r.id }}"><button class="link danger small" name="action" value="delete" data-confirm="Delete this testimonial?">Delete</button></form></div>
+      </li>{% endfor %}
+    </ul>{% else %}<p class="muted">None yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+# ---------- secrets: never commit ----------
+# passwords and API keys (OpenAI, Supabase, Gmail, admin password, ntfy topic)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# ---------- server data: lives on the server, backed up separately ----------
+# data/ holds the old SQLite database, uploaded photos, the cookie-signing key (secret.key) and
+# supabase-setup.sql (which contains the website's database password). Only company.md is shared.
+data/*
+!data/company.md
+backups/
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---------- logs and temporary files ----------
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ---------- editors and operating systems ----------
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- generated on the server ----------
+# phone-size videos made by deploy/make-mobile-videos.sh
+public/assets/video/sm/

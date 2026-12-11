@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}{% block title %}{{ l.title or 'New listing' }}{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head">
+  <div><a class="crumb" href="/admin/listings">← Listings</a><h1>{{ l.title or 'New listing' }}</h1></div>
+  {% if l.id and l.status != 'draft' %}<a class="btn ghost" href="/properties/{{ l.slug }}" target="_blank" rel="noopener">View on website ↗</a>{% endif %}
+</div>
+{% if l.is_sample %}<div class="flash warn">This is a sample listing from the website design. Saving it turns off the "sample" label.</div>{% endif %}
+<form method="post" action="/admin/listings/{{ l.id or 'new' }}" class="lform">
+  {{ m.csrf_field() }}
+  <section class="card">
+    <div class="card-h"><h2>Basics</h2></div>
+    <div class="grid g3">
+      {{ m.field('title', 'Title', l.title, attrs='required maxlength="140"', cls='span2') }}
+      {{ m.select('status', 'Status', statuses, l.status, 'Draft is hidden. Sold and Let stay visible with a label.') }}
+      {{ m.select('offer', 'Offer', offers, l.offer) }}
+      {{ m.select('category', 'Category', cats, l.category) }}
+      {{ m.field('property_type', 'Property type', l.property_type, hint='e.g. Detached duplex, Penthouse, Office floor', attrs='list="types"') }}
+    </div>
+    <datalist id="types"><option>Detached house</option><option>Semi-detached duplex</option><option>Terrace</option><option>Villa</option><option>Penthouse</option><option>Apartment</option><option>Maisonette</option><option>Office space</option><option>Retail</option><option>Plot of land</option></datalist>
+    <div class="row">{{ m.check('featured', 'Feature on the homepage', l.featured) }} {{ m.field('sort', 'Order', l.sort or 0, 'number', 'Lower shows first', cls='tiny') }}</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Location</h2></div>
+    <div class="grid g3">
+      {{ m.field('state', 'State', l.state, attrs='list="states" required') }}
+      {{ m.field('area', 'Area', l.area, hint='e.g. Ikoyi, Lekki Phase 1, Maitama', attrs='list="areas"') }}
+      {{ m.field('address', 'Street address (optional)', l.address) }}
+    </div>
+    <datalist id="states"><option>Lagos</option><option>Abuja</option><option>Ogun</option><option>Rivers</option><option>Oyo</option></datalist>
+    <datalist id="areas"><option>Ikoyi</option><option>Banana Island</option><option>Victoria Island</option><option>Lekki Phase 1</option><option>Lekki</option><option>Ajah</option><option>Ikeja GRA</option><option>Maitama</option><option>Asokoro</option><option>Wuse 2</option><option>Jabi</option><option>Gwarinpa</option></datalist>
+    <div class="grid g3">
+      {{ m.check('show_address', 'Show the exact address and map pin publicly', l.show_address, 'Off: the map shows the area only.') }}
+      {{ m.field('lat', 'Latitude (optional)', l.lat, hint='From Google Maps: right-click the spot') }}
+      {{ m.field('lng', 'Longitude (optional)', l.lng) }}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Size and rooms</h2><small class="muted">Leave blank what doesn't apply</small></div>
+    <div class="grid g4">
+      {{ m.field('bedrooms', 'Bedrooms', l.bedrooms, 'number', attrs='min="0" max="50"') }}
+      {{ m.field('bedrooms_max', 'Up to (bedrooms)', l.bedrooms_max, 'number', 'For developments: 4 to 6 beds', 'min="0" max="50"') }}
+      {{ m.field('bathrooms', 'Bathrooms', l.bathrooms, 'number', attrs='min="0" max="50"') }}
+      {{ m.field('size_m2', 'Size (m²)', l.size_m2, 'number', attrs='min="0"') }}
+      {{ m.field('units', 'Units', l.units, 'number', 'Developments: number of homes', 'min="0"') }}
+      {{ m.field('units_label', 'Units called', l.units_label, hint='e.g. villas, homes, flats') }}
+      {{ m.field('floors', 'Floors', l.floors, 'number', attrs='min="0"') }}
+      {{ m.field('parking', 'Parking spaces', l.parking, 'number', attrs='min="0"') }}
+    </div>
+    {{ m.check('size_from', 'Size is a minimum ("610+ m²")', l.size_from) }}
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Price and terms</h2></div>
+    <div class="grid g4">
+      {{ m.field('price_ngn', 'Price (₦)', '{:,}'.format(l.price_ngn) if l.price_ngn else '', hint='Numbers only, e.g. 450,000,000', attrs='inputmode="numeric"') }}
+      {{ m.select('price_period', 'Per', {'': 'Total price', 'year': 'Per year (rent)', 'm2_year': 'Per m² per year'}, l.price_period) }}
+      {{ m.field('title_document', 'Title document', l.title_document, hint="e.g. C of O, Governor's Consent", attrs='list="titles"') }}
+      {{ m.field('completion', 'Completion (off-plan)', l.completion, hint='e.g. Q4 2027') }}
+      {{ m.field('deposit_pct', 'Plan: deposit %', l.deposit_pct, 'number', 'Off-plan payment plan', 'min="0" max="100"') }}
+      {{ m.field('plan_months', 'Plan: months for the balance', l.plan_months, 'number', attrs='min="0" max="120"') }}
+    </div>
+    <datalist id="titles"><option>Certificate of Occupancy (C of O)</option><option>Governor's Consent</option><option>Deed of Assignment</option><option>Registered Survey</option><option>Excision / Gazette</option></datalist>
+    <div class="row">{{ m.check('price_on_request', 'Show "Price on request" instead of the price', l.price_on_request) }} {{ m.check('price_from', 'Price is a starting price ("From …")', l.price_from) }}</div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Description</h2></div>
+    {{ m.field('summary', 'One-line summary', l.summary, hint='Shown in search results, link previews and Google. About 150 characters.', attrs='maxlength="300"') }}
+    {{ m.area('description', 'Full description', l.description, 9, 'Leave a blank line between paragraphs.') }}
+    {{ m.area('features', 'Features', l.features, 6, 'One per line, e.g. Swimming pool · 24-hour power · Boys’ quarters') }}
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h2>Video and 3D tour</h2></div>
+    <div class="grid g2">
+      {{ m.field('video_url', 'Video link', l.video_url, 'url', 'YouTube or Vimeo link, or an https link to an .mp4 file') }}
+      {{ m.field('tour_url', '3D tour link', l.tour_url, 'url', 'Matterport, Kuula or similar: the share/embed link (https)') }}
+    </div>
+  </section>
+
+  {% if l.is_sample %}<input type="hidden" name="keep_sample" value="0">{% endif %}
+  <div class="savebar"><button class="btn" type="submit">{{ 'Save changes' if l.id else 'Create listing' }}</button>{% if not l.id %}<span class="muted">You can add photos after creating it.</span>{% endif %}</div>
+</form>
+
+{% if l.id %}
+{{ m.images('listing', l.id, photos, 'photo', 'Photos', 'The first photo is the cover. Upload JPG, PNG or WebP up to 20 MB each; they are resized for the web and location data is removed.') }}
+{{ m.images('listing', l.id, plans, 'floorplan', 'Floor plans', 'Upload each floor as an image. The file name becomes the caption (e.g. "Ground floor").') }}
+<section class="card danger-zone">
+  <div class="card-h"><h2>Delete listing</h2></div>
+  <p class="muted">Removes the listing and its photos for good. To keep it on the site as a record, set the status to Sold or Let instead.</p>
+  <form method="post" action="/admin/listings/{{ l.id }}/delete">{{ m.csrf_field() }}<button class="btn danger" type="submit" data-confirm="Delete {{ l.title }} and all its photos? This can't be undone.">Delete listing</button></form>
+</section>
+{% endif %}
+{% endblock %}

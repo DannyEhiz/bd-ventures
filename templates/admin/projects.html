@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}{% block title %}Completed projects{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Completed projects</h1><a class="btn gold" href="/admin/projects/0"><svg class="i"><use href="#i-plus"/></svg>New project</a></div>
+<p class="muted">Photos of finished developments and handovers. They appear on the homepage once a published project has photos.</p>
+{% if rows %}
+<div class="pcards">
+{% for p in rows %}
+  <a class="card pcard" href="/admin/projects/{{ p.id }}">
+    {% if p.cover %}<img src="{{ p.cover.small }}" alt="">{% else %}<span class="noimg">No photos yet</span>{% endif %}
+    <b>{{ p.title }}</b><small class="muted">{{ p.location }}{% if p.year %} · {{ p.year }}{% endif %} · {{ p.n }} photo{{ 's' if p.n != 1 }}</small>
+    {% if not p.published %}{{ m.pill('Hidden', 'warn') }}{% endif %}
+  </a>
+{% endfor %}
+</div>
+{% else %}<div class="card empty"><p>No projects yet.</p><a class="btn" href="/admin/projects/0">Add your first completed project</a></div>{% endif %}
+{% endblock %}

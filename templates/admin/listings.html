@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}{% block title %}Listings{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Listings</h1><a class="btn gold" href="/admin/listings/new"><svg class="i"><use href="#i-plus"/></svg>New listing</a></div>
+<nav class="tabs"><a href="/admin/listings"{% if not st %} aria-current="page"{% endif %}>All</a>{% for k, v in statuses.items() %}<a href="?status={{ k }}"{% if st == k %} aria-current="page"{% endif %}>{{ v.split(' (')[0] }}</a>{% endfor %}</nav>
+{% if rows %}
+<table class="tbl list">
+  <thead><tr><th></th><th>Property</th><th>Offer</th><th>Price</th><th>Status</th><th>Updated</th></tr></thead>
+  <tbody>
+  {% for l in rows %}
+  <tr class="rowlink" data-href="/admin/listings/{{ l.id }}">
+    <td class="thumb">{% if l.cover %}<img src="{{ l.cover.url|replace('-960.', '-480.') }}" alt="">{% else %}<span class="noimg">No photo</span>{% endif %}</td>
+    <td><a href="/admin/listings/{{ l.id }}"><b>{{ l.title }}</b></a>{% if l.featured %} {{ m.pill('Featured', 'gold') }}{% endif %}{% if l.is_sample %} {{ m.pill('Sample', 'warn') }}{% endif %}<br><small class="muted">{{ l.loc }}{% if l.property_type %} · {{ l.property_type }}{% endif %}</small></td>
+    <td>{{ offers[l.offer] }}</td>
+    <td>{{ l.price_text }}</td>
+    <td>{{ m.pill(statuses[l.status].split(' (')[0], 'st-' ~ l.status) }}</td>
+    <td class="muted">{{ m.when(l.updated_at) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<div class="card empty"><p>No listings{% if st %} with this status{% endif %} yet.</p><a class="btn" href="/admin/listings/new">Add your first listing</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{# Mortgage and payment-plan calculator. Optional context: calc_price, calc_deposit, calc_months, calc_mode #}
+<div class="calc" data-calc data-mode="{{ calc_mode or 'mortgage' }}">
+  <div class="calc-tabs" role="tablist" aria-label="Calculator type">
+    <button type="button" role="tab" data-tab="mortgage" aria-selected="{{ 'false' if calc_mode == 'plan' else 'true' }}">MORTGAGE</button>
+    <button type="button" role="tab" data-tab="plan" aria-selected="{{ 'true' if calc_mode == 'plan' else 'false' }}">PAYMENT PLAN</button>
+  </div>
+  <div class="calc-body">
+    <div class="calc-in">
+      <div class="fld"><label for="c-price{{ calc_id or '' }}">PROPERTY PRICE (₦)</label><input id="c-price{{ calc_id or '' }}" data-k="price" inputmode="numeric" value="{{ '{:,}'.format(calc_price) if calc_price else '150,000,000' }}"></div>
+      <div class="fld rng"><label for="c-dep{{ calc_id or '' }}">DEPOSIT <output data-o="dep"></output></label><input id="c-dep{{ calc_id or '' }}" data-k="dep" type="range" min="5" max="90" step="5" value="{{ calc_deposit or 30 }}"></div>
+      <div class="fld rng m-only"><label for="c-rate{{ calc_id or '' }}">INTEREST RATE <output data-o="rate"></output></label><input id="c-rate{{ calc_id or '' }}" data-k="rate" type="range" min="3" max="35" step="0.5" value="18"></div>
+      <div class="fld rng m-only"><label for="c-yrs{{ calc_id or '' }}">TERM <output data-o="yrs"></output></label><input id="c-yrs{{ calc_id or '' }}" data-k="yrs" type="range" min="1" max="30" step="1" value="15"></div>
+      <div class="fld rng p-only"><label for="c-mo{{ calc_id or '' }}">PAY THE BALANCE OVER <output data-o="mo"></output></label><input id="c-mo{{ calc_id or '' }}" data-k="mo" type="range" min="3" max="60" step="3" value="{{ calc_months or 24 }}"></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <small class="m-only">MONTHLY REPAYMENT</small><small class="p-only">MONTHLY INSTALMENT</small>
+      <b class="money big-money" data-r="monthly">—</b>
+      <dl>
+        <div><dt>Deposit</dt><dd class="money" data-r="deposit">—</dd></div>
+        <div class="m-only"><dt>Loan amount</dt><dd class="money" data-r="loan">—</dd></div>
+        <div class="m-only"><dt>Total interest</dt><dd class="money" data-r="interest">—</dd></div>
+        <div class="p-only"><dt>Balance to spread</dt><dd class="money" data-r="balance">—</dd></div>
+        <div><dt>Total paid</dt><dd class="money" data-r="total">—</dd></div>
+      </dl>
+      <p class="note m-only">A guide only. Commercial mortgage rates in Nigeria are often between about 15% and 25% a year; the National Housing Fund lends to eligible contributors at a much lower rate. Your lender confirms the real figures.</p>
+      <p class="note p-only">A guide only. Each development has its own plan, always confirmed in writing before you pay.</p>
+    </div>
+  </div>
+</div>

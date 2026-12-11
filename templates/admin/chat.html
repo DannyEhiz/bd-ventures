@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}{% block title %}{{ who }} · Chat{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="convo">
+  <aside class="card flush convo-list" data-live-list>
+    <div class="convo-list-h"><a class="crumb" href="/admin/chats">← All chats</a></div>
+    {% include "admin/_inbox.html" %}
+  </aside>
+
+  <section class="card chatbox">
+    <header class="chat-h">
+      <span class="av lg {{ 'own' if c.mode != 'ai' else 'ai' }}">{{ (c.visitor_name.split()|map('first')|join)[:2]|upper if c.visitor_name else ('AI' if c.mode == 'ai' else '?') }}</span>
+      <div class="chat-who">
+        <h1>{{ who }}</h1>
+        <p class="muted">
+          <span class="online" data-online{% if not online %} hidden{% endif %}>Online now</span>
+          {% if phone %}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a> · <a href="https://wa.me/{{ phone|replace('+', '')|replace(' ', '')|replace('-', '') }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+          {% if email %}{% if phone %} · {% endif %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
+          {% if not phone and not email %}No phone or email given{% endif %}
+          · started {{ m.when(c.created_at) }}{% if c.page %} on <code>{{ c.page }}</code>{% endif %}
+        </p>
+      </div>
+      <div class="chat-tools">
+        <span class="pill {{ 'st-confirmed' if c.mode == 'human' else 'st-requested' if c.mode == 'waiting' else '' }}" data-mode-pill data-mode="{{ c.mode }}">{{ modes.get(c.mode, c.mode) }}</span>
+        {% if c.lead_id %}<a class="btn ghost sm" href="/admin/leads/{{ c.lead_id }}">Lead record →</a>{% endif %}
+      </div>
+    </header>
+
+    <ol class="transcript" id="transcript" data-poll="/admin/chats/{{ c.id }}/poll" data-n="{{ c.n }}">
+    {% for x in c.msgs %}<li class="{{ x.role }}" data-id="{{ x.id }}"><b>{{ {'user': who, 'assistant': 'BD Assistant (AI)', 'agent': 'You', 'note': 'Note'}.get(x.role, x.role) }}</b><div class="pre">{{ x.content }}</div>{% if x.at %}<time datetime="{{ x.at }}" data-local data-short>{{ x.at[11:16] }}</time>{% endif %}</li>{% else %}<li class="note">No messages yet.</li>{% endfor %}
+    </ol>
+
+    <form method="post" action="/admin/chats/{{ c.id }}/reply" class="reply" id="reply">
+      {{ m.csrf_field() }}
+      <div class="composer">
+        <textarea name="message" rows="2" maxlength="4000" placeholder="Reply to {{ who }}… (Ctrl+Enter to send)" required></textarea>
+        <button class="btn gold" type="submit">Send</button>
+      </div>
+      <div class="reply-row">
+        {% if email %}<label class="c small"><input type="checkbox" name="email_copy" value="1"> Also email this reply to {{ email }}</label>
+        {% else %}<small class="muted">They see your reply in their chat window.{% if not phone %} They haven't left a phone or email, so ask for one if you may need to call.{% endif %}</small>{% endif %}
+        <small class="muted">{% if c.mode == 'ai' %}Replying takes this chat over from BD Assistant.{% else %}BD Assistant stays quiet while you're chatting.{% endif %}</small>
+      </div>
+    </form>
+    <div class="row chat-foot">
+      {% if c.mode != 'ai' %}<form method="post" action="/admin/chats/{{ c.id }}/mode">{{ m.csrf_field() }}<input type="hidden" name="mode" value="ai"><button class="btn ghost sm">Hand back to BD Assistant</button></form>{% endif %}
+      <form method="post" action="/admin/chats/{{ c.id }}/delete">{{ m.csrf_field() }}<button class="btn danger sm" data-confirm="Delete this conversation and its messages? The visitor's chat will start fresh.">Delete conversation</button></form>
+    </div>
+  </section>
+</div>
+{% endblock %}

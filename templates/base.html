@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+<link rel="canonical" href="{{ page.canonical }}">
+<meta name="theme-color" content="#05070c">
+<meta property="og:site_name" content="BD Ventures">
+<meta property="og:type" content="{{ page.og_type or 'website' }}">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ page.og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="BD Ventures real estate website: homes and commercial property in Lagos and Abuja, property search, listings, inspection booking, mortgage calculator and an AI assistant.">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className="anim";setTimeout(function(){document.documentElement.classList.remove("anim")},3200);}</script>
+<link rel="icon" type="image/png" sizes="48x48" href="{{ A }}/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ A }}/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ A }}/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="{{ A }}/fonts/inter-var.woff2" crossorigin>
+<link rel="preload" as="image" href="{{ A }}/brand/bd-mark.webp">
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% if home %}home{% else %}sub{% endif %} {% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 14 10"><path d="M0 5H13M9 1L13 5L9 9"/></symbol>
+  </defs>
+</svg>
+
+{% block hero %}{% endblock %}
+<!-- sticky bar after the hero -->
+<div class="bar{% if not home %} on solid{% endif %}"{% if home %} aria-hidden="true"{% endif %}>
+  <a class="logo" href="{{ '#top' if home else '/' }}" aria-label="BD Ventures — home"{{ TI }}>
+    <img class="lm" src="{{ A }}/brand/bd-mark.webp" width="176" height="200" alt="">
+    <b><img src="{{ A }}/brand/bd-wordmark.webp" width="659" height="72" alt="BD Ventures"></b>
+  </a>
+  <div class="r">
+    {% include "_currency.html" %}
+    <div class="links lbl">
+      <a href="{{ props_href }}"{{ TI }}><span class="t">PROPERTIES</span></a><a href="{{ H }}#services"{{ TI }}><span class="t">SERVICES</span></a><a href="{{ H }}#process"{{ TI }}><span class="t">PROCESS</span></a><a href="#contact"{{ TI }}><span class="t">CONTACT</span></a>
+    </div>
+    <a class="pill enter lbl" href="#contact"{{ TI }}>
+      <svg class="ico" viewBox="0 0 7 11" aria-hidden="true"><rect x="0" y="0" width="4" height="5"/><rect x="3" y="4" width="4" height="4"/><rect x="0" y="7" width="4" height="4"/></svg>
+      <span class="t">ENQUIRE</span>
+    </a>
+    <button class="pill menu lbl js-menu" type="button" aria-expanded="false" aria-controls="ov"{{ TI }}>
+      <svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx=".8"/><rect x="6" y="0" width="4" height="4" rx=".8"/><rect x="0" y="6" width="4" height="4" rx=".8"/><rect x="6" y="6" width="4" height="4" rx=".8"/></svg>
+      <span class="t">MENU</span>
+    </button>
+  </div>
+</div>
+
+<!-- full-screen menu -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top">
+    <a class="logo" href="{{ '#top' if home else '/' }}" aria-label="BD Ventures — home"><img class="lm" src="{{ A }}/brand/bd-mark.webp" width="176" height="200" alt=""><b><img src="{{ A }}/brand/bd-wordmark.webp" width="659" height="72" alt="BD Ventures"></b></a>
+    <button class="pill menu lbl js-close" type="button">
+      <svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.6" fill="none" style="color:var(--ink)"/></svg>
+      <span class="t">CLOSE</span>
+    </button>
+  </div>
+  <nav aria-label="Menu">
+    <ol>
+      <li><a href="/properties">Properties</a></li>
+      <li><a href="{{ H }}#services">Services</a></li>
+      <li><a href="{{ H }}#process">How we work</a></li>
+      <li><a href="{{ H }}#about">About BD</a></li>
+      <li><a href="{{ H }}#faq">FAQ</a></li>
+      <li><a href="/calculator">Calculator</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+    <aside>
+      <div><h4>CURRENCY</h4>{% include "_currency.html" %}</div>
+      <div><h4>ASK</h4><button type="button" class="lnk js-chat">Chat with BD Assistant →</button></div>
+      <div><h4>VISIT</h4><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ikota+Shopping+Complex%2C+VGC%2C+Lekki%2C+Lagos" target="_blank" rel="noopener">H 153, Road 3, Ikota Shopping Complex<br>VGC, Lekki, Lagos</a></p></div>
+      <div><h4>CALL</h4><a href="tel:+2348083132836">+234 808 313 2836</a></div>
+      <div><h4>WRITE</h4><a href="mailto:properties.bdventures@gmail.com">properties.bdventures@gmail.com</a></div>
+    </aside>
+  </nav>
+  <div class="bottom"><span>© <span class="yr">2026</span> BD VENTURES LTD</span><span>REAL ESTATE · DEVELOPMENT</span></div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<!-- phones: call / enquire, always one tap away -->
+<div class="mbar" aria-hidden="true">
+  <a class="btn ghost" href="tel:+2348083132836" tabindex="-1">CALL US</a>
+  {% block mbar_cta %}<a class="btn" href="#contact" tabindex="-1">ENQUIRE NOW <svg><use href="#arrow"/></svg></a>{% endblock %}
+</div>
+
+<!-- AI assistant -->
+<button class="chat-fab js-chat" type="button" aria-controls="chat" aria-expanded="false">
+  <span class="pulse" aria-hidden="true"></span>
+  <svg viewBox="0 0 20 19" aria-hidden="true"><path d="M10 1.2c4.9 0 8.8 3.4 8.8 7.6S14.9 16.4 10 16.4c-1.3 0-2.6-.2-3.7-.7L1.6 17.6l1.5-3.6C1.9 12.6 1.2 10.8 1.2 8.8 1.2 4.6 5.1 1.2 10 1.2Z"/></svg>
+  <span>ASK BD</span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-h" data-view="pick" hidden>
+  <header class="chat-top">
+    <img src="{{ A }}/brand/bd-mark.webp" width="176" height="200" alt="">
+    <div><b id="chat-h">BD Assistant</b><small><i aria-hidden="true"></i><span>Online · live market prices</span></small></div>
+    <button type="button" class="chat-new" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2v3.5H6"/></svg></button>
+    <button type="button" class="chat-x" aria-label="Close chat"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </header>
+  <div class="chat-pick">
+    <p class="pick-h">Hello. Who would you like to chat with?</p>
+    <button type="button" class="pick js-pick-ai">
+      <span class="pi"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+      <span class="pt"><b>BD Assistant <em>AI</em></b><small>Instant answers on our homes, prices and areas, with live market data. Any time, day or night.</small></span>
+      <svg class="pa" viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg>
+    </button>
+    <button type="button" class="pick own js-pick-owner">
+      <span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></span>
+      <span class="pt"><b>Chat with a human</b><small>A real person at BD Ventures replies right here, usually within office hours.</small></span>
+      <svg class="pa" viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg>
+    </button>
+    <p class="pick-note">You can switch at any time. Your conversation is saved, so you can close this and come back.</p>
+  </div>
+  <div class="chat-log" aria-live="polite"></div>
+  <form class="chat-id" novalidate>
+    <p class="id-h"><b>Chat with a human</b><small>So we know who we're talking to.</small></p>
+    <label><span>Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+    <label><span>Phone or email <em>optional: so we can reach you if you leave</em></span><input name="contact" maxlength="120" autocomplete="tel" inputmode="email"></label>
+    <p class="id-err" role="alert" hidden></p>
+    <div class="id-row"><button type="submit" class="id-go">START CHAT</button><button type="button" class="id-back">BACK</button></div>
+  </form>
+  <div class="chat-chips" role="group" aria-label="Suggested questions">
+    <button type="button">Typical price of a 4-bed house in Lekki?</button>
+    <button type="button">Rent for a 2-bed flat in Yaba</button>
+    <button type="button">Houses in Maitama under ₦1B</button>
+    <button type="button">What documents should I check before buying?</button>
+    <button type="button">Tell me about BD Ventures' off-plan homes</button>
+  </div>
+  <form class="chat-in">
+    <label class="sr" for="chat-q">Your question</label>
+    <textarea id="chat-q" rows="1" maxlength="1000" placeholder="Ask about homes or prices…"></textarea>
+    <button type="submit" aria-label="Send" disabled><svg><use href="#arrow"/></svg></button>
+  </form>
+  <div class="chat-human"><button type="button" class="js-human">CHAT WITH A HUMAN</button><button type="button" class="js-advisor">SEND AN ENQUIRY</button></div>
+  <p class="chat-foot">BD Assistant (AI) can make mistakes; market prices are asking prices, not valuations. Your conversation is saved for 90 days after your last message and seen by our team (<a href="/privacy">privacy</a>).</p>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="flogo" href="#top" aria-label="BD Ventures — back to top"><img src="{{ A }}/brand/bd-ventures-logo.webp" width="560" height="466" alt="BD Ventures" loading="lazy" decoding="async"></a>
+        <p>Considered homes and commercial spaces, developed, sold and managed by one team.</p>
+      </div>
+      <div><h4>EXPLORE</h4><ul><li><a href="/properties">Properties</a></li><li><a href="{{ H }}#services">Services</a></li><li><a href="{{ H }}#process">How we work</a></li><li><a href="{{ H }}#faq">FAQ</a></li><li><a href="{{ H }}#about">About</a></li><li><a href="/calculator">Calculator</a></li></ul></div>
+      <div><h4>SERVICES</h4><ul><li><a href="{{ H }}#services">Sales &amp; acquisition</a></li><li><a href="{{ H }}#services">Development</a></li><li><a href="{{ H }}#services">Management</a></li><li><a href="{{ H }}#services">Advisory</a></li></ul></div>
+      <div><h4>FOLLOW</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li><li><a href="https://wa.me/2348083132836" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <svg class="giant" viewBox="0 0 1000 118" aria-hidden="true"><text x="500" y="100" text-anchor="middle" font-size="128" textLength="992" lengthAdjust="spacingAndGlyphs">BD VENTURES</text></svg>
+    <div class="legal"><span>© <span class="yr">2026</span> BD VENTURES LTD · ALL RIGHTS RESERVED</span><span><a href="/privacy">PRIVACY</a> · <a href="/admin">TEAM LOGIN</a> · <a href="#top">BACK TO TOP ↑</a></span></div>
+  </div>
+</footer>
+
+
+<script>window.BD = {fx: {{ fx_json|safe }}, contactEmail: "properties.bdventures@gmail.com"};</script>
+<script src="{{ asset('js/site.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

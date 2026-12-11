@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}{% block title %}Sign in{% endblock %}
+{% block bare %}
+<h1>Team sign in</h1>
+{% if locked %}
+<div class="flash warn">{{ locked }}</div>
+<p class="muted small">Example line for <code>.env</code>: <code>ADMIN_PASSWORD=choose-a-long-password</code></p>
+{% else %}
+<form method="post" action="/admin/login" class="stack">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label class="f"><span>Admin password</span><input name="password" type="password" autocomplete="current-password" required autofocus></label>
+  <button class="btn wide" type="submit">Sign in</button>
+</form>
+<p class="muted small">The password is set as <code>ADMIN_PASSWORD</code> in the site's <code>.env</code> file.</p>
+{% endif %}
+{% endblock %}

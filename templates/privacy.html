@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body_class %}page-legal{% endblock %}
+{% block main %}
+<header class="phead" id="top">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Privacy</span></nav>
+    <h1 class="ptitle">Privacy <em>notice</em></h1>
+    <p class="ploc">Last updated {{ updated }}</p>
+  </div>
+</header>
+<section class="sec pbody">
+  <!-- DRAFT: have this reviewed by your lawyer against the Nigeria Data Protection Act 2023 before launch. -->
+  <div class="wrap narrow legal-text">
+    <p>BD Ventures Ltd (“we”), of H 153, Road 3, Ikota Shopping Complex, VGC, Lekki, Lagos, is responsible for the personal data collected on this website. We follow the Nigeria Data Protection Act 2023.</p>
+    <h2 class="h3">What we collect and why</h2>
+    <ul>
+      <li><strong>Enquiries and inspection bookings:</strong> your name, email, phone number and message, to answer you and arrange viewings.</li>
+      <li><strong>Chats:</strong> you don't need an account to chat. Your browser keeps a random conversation code for 90 days after your last message (each new message restarts the 90 days) so the chat can resume when you come back; the conversation itself is stored in our database, where our team can read it, reply to you in person, and follow up. You can choose to chat with BD Assistant (AI) or with a human from our team; if you chat with a human we ask for your name, and a phone number or email only if you want to leave one. Details you choose to share in the chat (such as your phone number) are passed to an advisor only when you ask to be contacted. Messages answered by BD Assistant are processed by OpenAI to generate replies. Use "New chat" to start over; ask us to delete a conversation at any time.</li>
+      <li><strong>Property alerts:</strong> your email address and saved search, only after you confirm the subscription.</li>
+      <li><strong>Preferences:</strong> your chosen currency is kept in your own browser.</li>
+    </ul>
+    <h2 class="h3">How long we keep it</h2>
+    <p>Enquiries, bookings and chats are kept for up to 24 months after our last contact with you, unless you become a client, in which case we keep records as the law requires. Alert subscriptions last until you unsubscribe.</p>
+    <h2 class="h3">Who we share it with</h2>
+    <p>Only service providers that help us run this website (hosting, our database provider Supabase, email delivery, and OpenAI for the assistant), under contract. We never sell your data.</p>
+    <h2 class="h3">Your rights</h2>
+    <p>You can ask to see, correct or delete your data, or object to how we use it, by emailing <a href="mailto:properties.bdventures@gmail.com">properties.bdventures@gmail.com</a>. You can also complain to the Nigeria Data Protection Commission.</p>
+    <h2 class="h3">Market prices</h2>
+    <p>Market figures shown by BD Assistant come from the Nigeria Property Centre House Price Index (CC BY 4.0). They are asking prices, not valuations.</p>
+  </div>
+</section>
+{% endblock %}

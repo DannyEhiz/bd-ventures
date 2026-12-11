@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block body_class %}page-search{% endblock %}
+{% block head %}{% if res.page > 1 %}<link rel="prev" href="/properties?{{ qs(page=res.page - 1) }}">{% endif %}{% if res.page < res.pages %}<link rel="next" href="/properties?{{ qs(page=res.page + 1) }}">{% endif %}{% endblock %}
+{% block main %}
+<header class="phead" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Properties</span></nav>
+    <div class="phead-row">
+      <div>
+        <h1 class="ptitle">Find your <em>ground.</em></h1>
+        <p class="ploc">{{ res.total }} {{ 'property' if res.total == 1 else 'properties' }}{% if active %} · {{ label }}{% endif %}</p>
+      </div>
+      {% include "_currency.html" %}
+    </div>
+
+    <form class="sbar" id="search" action="/properties" method="get" role="search">
+      <div class="fld"><label for="s-offer">LOOKING TO</label>
+        <select id="s-offer" name="offer"><option value="">Any</option>{% for k, v in offers.items() %}<option value="{{ k }}"{% if f.offer == k %} selected{% endif %}>{{ {'sale': 'Buy', 'rent': 'Rent', 'offplan': 'Buy off-plan', 'lease': 'Lease'}[k] }}</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-cat">TYPE</label>
+        <select id="s-cat" name="cat"><option value="">Any</option>{% for k, v in cats.items() %}<option value="{{ k }}"{% if f.cat == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-state">STATE</label>
+        <select id="s-state" name="state"><option value="">Anywhere</option>{% for s in facets.states %}<option{% if f.state|lower == s|lower %} selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-area">AREA</label>
+        <select id="s-area" name="area"><option value="">Any area</option>{% for a in facets.areas if not f.state or a.state|lower == f.state|lower %}<option value="{{ a.area }}"{% if f.area|lower == a.area|lower %} selected{% endif %}>{{ a.area }}{% if not f.state %} ({{ a.state }}){% endif %}</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-beds">BEDROOMS</label>
+        <select id="s-beds" name="beds"><option value="">Any</option>{% for b in range(1, 7) %}<option value="{{ b }}"{% if f.beds == b %} selected{% endif %}>{{ b }}+</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-min">MIN PRICE</label>
+        <select id="s-min" name="min"><option value="">No min</option>{% for v in price_steps %}<option value="{{ v }}"{% if f.min == v %} selected{% endif %}>{{ short(v) }}</option>{% endfor %}</select></div>
+      <div class="fld"><label for="s-max">MAX PRICE</label>
+        <select id="s-max" name="max"><option value="">No max</option>{% for v in price_steps %}<option value="{{ v }}"{% if f.max == v %} selected{% endif %}>{{ short(v) }}</option>{% endfor %}</select></div>
+      <div class="fld grow"><label for="s-q">KEYWORD</label><input id="s-q" name="q" value="{{ f.q }}" placeholder="e.g. pool, waterfront, duplex"></div>
+      <div class="fld"><label for="s-sort">SORT</label>
+        <select id="s-sort" name="sort">{% for k, v in sorts.items() %}<option value="{{ k }}"{% if sort == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="sbtns"><button class="btn" type="submit">SEARCH</button>{% if active %}<a class="btn ghost" href="/properties">RESET</a>{% endif %}</div>
+    </form>
+    <p class="fxnote">Price filters are in naira. {% if res.hidden_por %}{{ res.hidden_por }} matching {{ 'property has' if res.hidden_por == 1 else 'properties have' }} a price on request and {{ 'is' if res.hidden_por == 1 else 'are' }} not shown while a price filter is on.{% endif %}</p>
+  </div>
+</header>
+
+<section class="sec results" aria-label="Results">
+  <div class="wrap">
+    {% if res['items'] %}
+    <div class="rgrid">{% for p in res['items'] %}{% include "_card.html" %}{% endfor %}</div>
+    {% if res.pages > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {% if res.page > 1 %}<a class="btn ghost sm" href="/properties?{{ qs(page=res.page - 1) }}" rel="prev">← PREVIOUS</a>{% endif %}
+      <span>PAGE {{ res.page }} OF {{ res.pages }}</span>
+      {% if res.page < res.pages %}<a class="btn ghost sm" href="/properties?{{ qs(page=res.page + 1) }}" rel="next">NEXT →</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty">
+      <h2>No properties match that search yet.</h2>
+      <p>New listings arrive every week. Save this search and we'll email you the moment one matches, or tell an advisor exactly what you need.</p>
+      <a class="btn ghost" href="/properties">SEE ALL PROPERTIES</a>
+    </div>
+    {% endif %}
+
+    <div class="alertbox rv">
+      <div>
+        <h2>{% if active %}Get an email when a new property matches this search{% else %}Get new listings by email{% endif %}</h2>
+        <p>{% if active %}{{ label }}.{% else %}Every new BD Ventures property, as soon as it’s listed. Narrow the search above first to get only what you want.{% endif %} One email per new match. Unsubscribe in one click.</p>
+      </div>
+      <form id="alert-form" novalidate data-filters="{{ filters_json }}" data-started="{{ started }}">
+        <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div class="fld"><label for="a-email">EMAIL</label><input id="a-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <label class="chk"><input type="checkbox" name="consent"> <span>Email me matching BD Ventures listings. I can unsubscribe at any time (<a href="/privacy">privacy</a>).</span></label>
+        <button class="btn" type="submit">CREATE ALERT <svg><use href="#arrow"/></svg></button>
+      </form>
+      <p class="ok" role="status"></p>
+      <p class="err" role="alert"></p>
+    </div>
+  </div>
+</section>
+
+{% include "_contact.html" %}
+{% endblock %}

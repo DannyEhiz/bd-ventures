@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}{% block title %}{{ lead.name or 'Lead' }}{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><div><a class="crumb" href="/admin/leads">← Leads</a><h1>{{ lead.name or 'Visitor' }}</h1></div>{{ m.pill(sources.get(lead.source, lead.source)) }}</div>
+<div class="cols">
+  <section class="card">
+    <div class="card-h"><h2>Details</h2><small class="muted">{{ m.when(lead.created_at) }}</small></div>
+    <dl class="dl">
+      {% if lead.phone %}<dt>Phone</dt><dd><a href="tel:{{ lead.phone|replace(' ', '') }}">{{ lead.phone }}</a> · <a href="https://wa.me/{{ lead.phone|replace(' ', '')|replace('+', '')|replace('-', '') }}" target="_blank" rel="noopener">WhatsApp</a></dd>{% endif %}
+      {% if lead.email %}<dt>Email</dt><dd><a href="mailto:{{ lead.email }}">{{ lead.email }}</a></dd>{% endif %}
+      {% if lead.interest %}<dt>Interested in</dt><dd>{{ lead.interest }}</dd>{% endif %}
+      {% if lead.budget %}<dt>Budget</dt><dd>{{ lead.budget }}</dd>{% endif %}
+      {% if listing %}<dt>Property</dt><dd><a href="/admin/listings/{{ listing.id }}">{{ listing.title }}</a> · <a href="/properties/{{ listing.slug }}" target="_blank" rel="noopener">on website ↗</a></dd>
+      {% elif lead.property %}<dt>Property</dt><dd>{{ lead.property }}</dd>{% endif %}
+      {% if booking %}<dt>Inspection</dt><dd>{{ booking.day }} at {{ booking.time }} · {{ m.pill(booking.status, 'st-' ~ booking.status) }} <a href="/admin/bookings">Manage →</a></dd>{% endif %}
+      {% if lead.message %}<dt>Message</dt><dd class="pre">{{ lead.message }}</dd>{% endif %}
+      <dt>Emailed to you</dt><dd>{{ 'Yes' if lead.emailed else 'No (email not set up or it failed)' }}</dd>
+    </dl>
+  </section>
+  <section class="card">
+    <div class="card-h"><h2>Follow-up</h2></div>
+    <form method="post" action="/admin/leads/{{ lead.id }}" class="stack">
+      {{ m.csrf_field() }}
+      {{ m.select('status', 'Status', lead_statuses, lead.status) }}
+      {{ m.area('notes', 'Team notes (private)', lead.notes, 6, 'Calls made, what they said, next step.') }}
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </section>
+</div>
+{% if chat %}
+<section class="card">
+  <div class="card-h"><h2>Chat with the AI assistant</h2><a href="/admin/chats/{{ chat.id }}">Open conversation →</a></div>
+  {% include "admin/_transcript.html" %}
+</section>
+{% endif %}
+{% endblock %}

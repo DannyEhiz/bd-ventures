@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}{% block title %}Settings{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Settings</h1></div>
+<section class="card" id="inspections">
+  <div class="card-h"><h2>Inspection times</h2></div>
+  <p class="muted">The times visitors can pick on each property page (Lagos time). Separate times with commas; leave a day empty when you don't do viewings.</p>
+  <form method="post" action="/admin/settings" class="stack">
+    {{ m.csrf_field() }}<input type="hidden" name="section" value="inspections">
+    <div class="grid g2">
+    {% for d in days %}{{ m.field('day_' ~ d, day_names[d], insp.days[d]|join(', '), hint='e.g. 10:00, 11:30, 14:00') }}{% endfor %}
+    </div>
+    <div class="grid g3">
+      {{ m.field('horizon_days', 'Days ahead to offer', insp.horizon_days, 'number', attrs='min="3" max="90"') }}
+      {{ m.field('min_notice_hours', 'Minimum notice (hours)', insp.min_notice_hours, 'number', attrs='min="0" max="168"') }}
+      {{ m.field('duration_min', 'Viewing length (minutes)', insp.duration_min, 'number', 'Used for calendar invites', 'min="15" max="240"') }}
+    </div>
+    {{ m.area('closed', 'Closed dates', insp.closed|join('\n'), 3, 'One date per line as YYYY-MM-DD, e.g. public holidays.') }}
+    <button class="btn" type="submit">Save inspection times</button>
+  </form>
+</section>
+<section class="card" id="currency">
+  <div class="card-h"><h2>Currency (USD / GBP prices)</h2></div>
+  <p class="muted">Visitors can view prices in dollars or pounds. By default the site uses a live exchange rate, updated every 12 hours. Current: ₦{{ '{:,.0f}'.format(1 / rates.USD) }} per $1 and ₦{{ '{:,.0f}'.format(1 / rates.GBP) }} per £1 <small>(source: {{ {'fixed': 'your own rates', 'estimate': 'built-in estimate; live rate unavailable'}.get(rates.source, rates.source) }}{% if rates.updated %}, {{ rates.updated }}{% endif %})</small>.</p>
+  <form method="post" action="/admin/settings" class="stack">
+    {{ m.csrf_field() }}<input type="hidden" name="section" value="fx">
+    {{ m.check('enabled', 'Use my own rates instead', fxm.enabled, 'e.g. the parallel-market rate your clients actually pay') }}
+    <div class="grid g2">
+      {{ m.field('usd', 'Naira per US dollar', fxm.usd or '', attrs='inputmode="decimal"') }}
+      {{ m.field('gbp', 'Naira per British pound', fxm.gbp or '', attrs='inputmode="decimal"') }}
+    </div>
+    <button class="btn" type="submit">Save currency settings</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+# systemd service: starts the site on boot and restarts it if it stops.
+#   sudo cp deploy/bd-ventures.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now bd-ventures
+#   sudo journalctl -u bd-ventures -f          (live log; the first-run admin setup code appears here)
+[Unit]
+Description=BD Ventures website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bdventures
+Group=bdventures
+WorkingDirectory=/srv/bd-ventures
+# Settings come from /srv/bd-ventures/.env; these two keep the app private behind Nginx.
+Environment=HOST=127.0.0.1
+Environment=PORT=4200
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/bd-ventures/.venv/bin/python main.py
+Restart=always
+RestartSec=3
+
+# Hardening: the app may write only to its data folder
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/bd-ventures/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">{{ ld|safe }}</script>
+{% endblock %}
+{% block body_class %}page-property{% endblock %}
+{% block mbar_cta %}<a class="btn" href="#book" tabindex="-1">BOOK A VIEWING <svg><use href="#arrow"/></svg></a>{% endblock %}
+{% block main %}
+<header class="phead" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/properties">Properties</a><span>/</span><span aria-current="page">{{ l.title }}</span></nav>
+    {% if l.is_sample %}<p class="sample-note">Sample listing for the website preview. Replace it in the admin panel.</p>{% endif %}
+    <div class="phead-row">
+      <div>
+        <span class="tag{% if c.gold_tag %} g{% endif %} static">{{ c.tag }}</span>
+        <h1 class="ptitle">{{ l.title }}</h1>
+        <p class="ploc">{{ c.loc }}{% if l.property_type %} · {{ l.property_type }}{% endif %}</p>
+      </div>
+      <div class="pprice">
+        <small>{% if l.offer in ('rent', 'lease') %}RENT{% else %}PRICE{% endif %}</small>
+        {{ money(price, cls="pp", full=True) }}
+        {% if price.ngn %}<p class="fxnote" data-fx-note hidden>Converted at today’s rate. Prices are set in naira.</p>{% endif %}
+        {% include "_currency.html" %}
+      </div>
+    </div>
+    {% if c.specs %}<div class="pspecs">{% for v, lab in specs_all %}<span><b>{{ v }}</b>{{ lab }}</span>{% endfor %}</div>{% endif %}
+    <div class="pact">
+      {% if l.status in ('published', 'under_offer') %}<a class="btn" href="#book">BOOK AN INSPECTION <svg><use href="#arrow"/></svg></a>{% endif %}
+      <a class="btn ghost" href="#contact">ENQUIRE</a>
+      <a class="btn ghost" href="https://wa.me/2348083132836?text={{ ('Hello BD Ventures, I am interested in ' ~ l.title ~ ' ' ~ canonical)|urlencode }}" target="_blank" rel="noopener">WHATSAPP</a>
+      <button class="btn ghost" type="button" data-share><span class="bl">SHARE</span></button>
+    </div>
+  </div>
+</header>
+
+{% if photos %}
+<section class="gal" aria-label="Photos">
+  <div class="wrap">
+    <div class="gal-grid n{{ [photos|length, 5]|min }}">
+      {% for im in photos[:5] %}
+      <a href="{{ im.large }}" data-lightbox="photos" data-caption="{{ im.alt or l.title }}" class="g{{ loop.index }}">
+        <img src="{{ im.url if loop.first else im.small }}"{% if im.srcset %} srcset="{{ im.srcset }}" sizes="{{ '(max-width:800px) 100vw, 60vw' if loop.first else '(max-width:800px) 50vw, 20vw' }}"{% endif %} alt="{{ im.alt or l.title }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async">
+        {% if loop.index == 5 and photos|length > 5 %}<span class="more-ph">+{{ photos|length - 5 }} PHOTOS</span>{% endif %}
+      </a>
+      {% endfor %}
+      {% for im in photos[5:] %}<a hidden href="{{ im.large }}" data-lightbox="photos" data-caption="{{ im.alt or l.title }}"></a>{% endfor %}
+    </div>
+    {% if photos|length > 1 %}<button type="button" class="btn ghost sm" data-lightbox-open="photos">VIEW ALL {{ photos|length }} PHOTOS</button>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="sec pbody">
+  <div class="wrap pcols">
+    <div class="pmain">
+      {% if l.summary %}<p class="lead psum">{{ l.summary }}</p>{% endif %}
+      {% for para in paragraphs %}<p class="ptext">{{ para }}</p>{% endfor %}
+
+      {% if features %}
+      <h2 class="h3">Features</h2>
+      <ul class="ticks pfeat">{% for f in features %}<li>{{ f }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      <h2 class="h3">Details</h2>
+      <dl class="pdl">
+        {% for k, v in details %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+      </dl>
+
+      {% if plans %}
+      <h2 class="h3">Floor plans</h2>
+      <div class="plans">
+        {% for im in plans %}<a href="{{ im.large }}" data-lightbox="plans" data-caption="{{ im.alt or 'Floor plan' }}"><img src="{{ im.url }}" alt="{{ im.alt or 'Floor plan' }}" loading="lazy"><span>{{ im.alt or 'Floor plan' }}</span></a>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if video %}
+      <h2 class="h3">Video</h2>
+      <div class="embed">
+        {% if video.kind == 'iframe' %}<iframe src="{{ video.src }}" title="Video of {{ l.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        {% else %}<video src="{{ video.src }}" controls preload="metadata" playsinline></video>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if tour %}
+      <h2 class="h3">3D tour</h2>
+      <div class="embed tour" data-embed="{{ tour }}" data-title="3D tour of {{ l.title }}">
+        <button type="button" class="btn">OPEN THE 3D TOUR <svg><use href="#arrow"/></svg></button>
+        <small>Walk through the property from anywhere. Loads only when you open it, to save your data.</small>
+      </div>
+      {% endif %}
+
+      <h2 class="h3">Location</h2>
+      <div class="embed map" data-embed="{{ map.src }}" data-title="Map of {{ c.loc }}" data-auto="1">
+        <button type="button" class="btn ghost">SHOW MAP</button>
+      </div>
+      <p class="mapnote">{% if map.exact %}{{ l.address }}{% else %}Approximate area: {{ c.loc }}. We share the exact address when you book an inspection.{% endif %} · <a href="{{ map.link }}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+
+      <h2 class="h3" id="calculator">Plan the payments</h2>
+      {% set calc_price = l.price_ngn if (l.price_ngn and not l.price_on_request) else None %}
+      {% set calc_deposit = l.deposit_pct %}{% set calc_months = l.plan_months %}
+      {% set calc_mode = 'plan' if l.offer == 'offplan' else 'mortgage' %}
+      {% include "_calc.html" %}
+    </div>
+
+    <aside class="pside">
+      {% if l.status in ('published', 'under_offer') %}
+      <div class="bookbox" id="book" data-listing="{{ l.slug }}">
+        <h2>Book an inspection</h2>
+        <p class="sub">Pick a time that suits you. An advisor confirms by email, usually within a few working hours.</p>
+        {% if slots %}
+        <script type="application/json" id="book-slots">{{ slots_json|safe }}</script>
+        <form novalidate>
+          <fieldset class="b-mode"><legend class="sr">Inspection type</legend>
+            <label><input type="radio" name="mode" value="in_person" checked> <span>In person</span></label>
+            <label><input type="radio" name="mode" value="video"> <span>Live video</span></label>
+          </fieldset>
+          <div class="b-days" role="group" aria-label="Day">
+            {% for d in slots %}<button type="button" data-day="{{ d.date }}" aria-pressed="false"{% if not d.slots|selectattr('free')|list %} disabled{% endif %}><small>{{ d.dow|upper }}</small><b>{{ d.day }}</b><small>{{ d.month|upper }}</small></button>{% endfor %}
+          </div>
+          <div class="b-times" role="group" aria-label="Time"></div>
+          <p class="b-when" aria-live="polite">Pick a day</p>
+          <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+          <div class="fld"><label for="b-name">FULL NAME</label><input id="b-name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label for="b-email">EMAIL</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="fld"><label for="b-phone">PHONE / WHATSAPP</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></div>
+          <div class="fld"><label for="b-msg">ANYTHING WE SHOULD KNOW? <small>(OPTIONAL)</small></label><textarea id="b-msg" name="message" rows="2"></textarea></div>
+          <button class="btn wide" type="submit">REQUEST THIS TIME <svg><use href="#arrow"/></svg></button>
+          <small class="fine">We use your details only to arrange this inspection. <a href="/privacy">Privacy</a></small>
+        </form>
+        <p class="ok" role="status"></p>
+        <p class="err" role="alert"></p>
+        {% else %}
+        <p>Online booking is closed for the next few days. Call <a href="tel:+2348083132836">+234 808 313 2836</a> or send an enquiry below.</p>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="bookbox"><h2>{{ c.tag|title }}</h2><p class="sub">This property is no longer available. Tell us what you're looking for and we'll find you something similar.</p><a class="btn wide" href="#contact">FIND ME SOMETHING SIMILAR</a></div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="sec rel" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="kicker rv"><i>(→)</i> YOU MAY ALSO LIKE</div>
+    <h2 class="big" id="rel-h"><span class="hrow"><span class="hrise">Similar <em>properties</em></span></span></h2>
+    <div class="rgrid">{% for p in related %}{% include "_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include "_contact.html" %}
+{% endblock %}

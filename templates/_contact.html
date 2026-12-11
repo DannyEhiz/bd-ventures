@@ -1,0 +1,39 @@
+  <!-- ================= 07 CONTACT ================= -->
+  <section class="sec contact" id="contact" aria-labelledby="ct-h">
+    <div class="wrap split">
+      <div>
+        <div class="kicker rv"><i>({{ nums.contact if nums and nums.contact else "→" }})</i> CONTACT</div>
+        <h2 class="big" id="ct-h"><span class="hrow"><span class="hrise">Let's find</span></span><span class="hrow"><span class="hrise">your <em>ground.</em></span></span></h2>
+        <p class="lead rv" style="margin-top:28px">Tell us what you're looking for and a senior advisor will reply within one working day, never a call centre.</p>
+        <dl class="cinfo rv">
+          <div><dt>OFFICE</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Ikota+Shopping+Complex%2C+VGC%2C+Lekki%2C+Lagos" target="_blank" rel="noopener">H 153, Road 3, Ikota Shopping Complex, VGC, Lekki, Lagos</a></dd></div>
+          <div><dt>PHONE</dt><dd><a href="tel:+2348083132836">+234 808 313 2836</a></dd></div>
+          <div><dt>EMAIL</dt><dd><a href="mailto:properties.bdventures@gmail.com">properties.bdventures@gmail.com</a></dd></div>
+          <div><dt>HOURS</dt><dd>Mon–Fri 9:00–18:00 · Sat by appointment</dd></div>
+        </dl>
+      </div>
+      <!-- Sent to the owner's inbox by the server (POST /api/enquiry). -->
+      <form class="enq rv" id="enq" novalidate>
+        <div class="hp" aria-hidden="true"><label>Company <input name="company" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" id="f-prop" name="property" value="{{ enquiry_property or '' }}">
+        <div class="row">
+          <div class="fld"><label for="f-name">FULL NAME</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
+          <div class="fld"><label for="f-phone">PHONE</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000"></div>
+        </div>
+        <div class="fld"><label for="f-email">EMAIL</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="row">
+          <div class="fld"><label for="f-int">I'M INTERESTED IN</label>
+            <select id="f-int" name="interest">{% for o in ["Buying a home","Off-plan investment","Commercial space","Renting a home","Selling a property","Property management","Something else"] %}<option{% if o == enquiry_interest %} selected{% endif %}>{{ o }}</option>{% endfor %}</select></div>
+          <div class="fld"><label for="f-bud">BUDGET</label>
+            <select id="f-bud" name="budget"><option>Prefer to discuss</option><option>Up to ₦100M</option><option>₦100M – ₦300M</option><option>₦300M – ₦750M</option><option>₦750M – ₦2B</option><option>₦2B+</option></select></div>
+        </div>
+        <div class="fld"><label for="f-msg">MESSAGE</label><textarea id="f-msg" name="message" placeholder="Location, size, timing, anything that matters to you">{{ enquiry_message or '' }}</textarea></div>
+        <div class="foot">
+          <small>We'll only use your details to answer this enquiry.</small>
+          <button class="btn" type="submit"><span class="bl">SEND ENQUIRY</span> <svg><use href="#arrow"/></svg></button>
+        </div>
+        <p class="ok" role="status"></p>
+        <p class="err" role="alert"></p>
+      </form>
+    </div>
+  </section>

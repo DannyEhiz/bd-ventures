@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body_class %}page-msg{% endblock %}
+{% block main %}
+<header class="phead msg-page" id="top">
+  <div class="wrap narrow">
+    <div class="kicker"><i>(→)</i> {{ kicker }}</div>
+    <h1 class="ptitle">{{ heading }}</h1>
+    <p class="lead">{{ text }}</p>
+    <div class="more"><a class="btn" href="{{ cta_href or '/properties' }}">{{ cta or 'SEE PROPERTIES' }} <svg><use href="#arrow"/></svg></a> <a class="btn ghost" href="/">HOME</a></div>
+  </div>
+</header>
+{% endblock %}

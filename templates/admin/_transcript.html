@@ -1,0 +1,4 @@
+{% set msgs = chat.msgs %}
+<ol class="transcript">
+{% for x in msgs %}<li class="{{ x.role }}"><b>{{ {'user': chat.visitor_name or 'Visitor', 'assistant': 'BD Assistant (AI)', 'agent': 'BD Ventures', 'note': 'Note'}.get(x.role, x.role) }}</b><div class="pre">{{ x.content }}</div></li>{% endfor %}
+</ol>

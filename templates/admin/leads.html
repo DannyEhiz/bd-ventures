@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}{% block title %}Leads{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Leads</h1><a class="btn ghost" href="/admin/leads.csv">Download CSV</a></div>
+<form class="filters" method="get">
+  <select name="status" onchange="this.form.submit()"><option value="">Any status</option>{% for k, v in lead_statuses.items() %}<option value="{{ k }}"{% if st == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="source" onchange="this.form.submit()"><option value="">Any source</option>{% for k, v in sources.items() %}<option value="{{ k }}"{% if src == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <noscript><button class="btn sm">Filter</button></noscript>
+</form>
+{% if rows %}
+<table class="tbl list">
+  <thead><tr><th>Who</th><th>Looking for</th><th>Source</th><th>Status</th><th>Received</th></tr></thead>
+  <tbody>
+  {% for l in rows %}
+  <tr class="rowlink" data-href="/admin/leads/{{ l.id }}">
+    <td><a href="/admin/leads/{{ l.id }}"><b>{{ l.name or 'Visitor' }}</b></a><br><small class="muted">{{ l.phone }}{% if l.phone and l.email %} · {% endif %}{{ l.email }}</small></td>
+    <td>{{ l.property or l.interest }}{% if l.budget %}<br><small class="muted">{{ l.budget }}</small>{% endif %}</td>
+    <td>{{ m.pill(sources.get(l.source, l.source)) }}</td>
+    <td>{{ m.pill(lead_statuses.get(l.status, l.status), 'st-' ~ l.status) }}</td>
+    <td class="muted">{{ m.when(l.created_at) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<div class="card empty"><p>No leads{% if st or src %} match these filters{% endif %} yet.</p></div>{% endif %}
+{% endblock %}

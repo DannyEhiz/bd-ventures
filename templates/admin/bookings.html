@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}{% block title %}Inspections{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Inspections</h1>{% if user.role == 'admin' %}<a class="btn ghost" href="/admin/settings#inspections">Viewing times</a>{% endif %}</div>
+<nav class="tabs"><a href="?show=upcoming"{% if show == 'upcoming' %} aria-current="page"{% endif %}>Upcoming</a><a href="?show=past"{% if show != 'upcoming' %} aria-current="page"{% endif %}>Past</a></nav>
+{% if rows %}
+<div class="bk-list">
+{% for b in rows %}
+  <article class="card bk st-{{ b.status }}">
+    <div class="bk-when"><b>{{ b.when }}</b><small>{{ modes.get(b.mode, b.mode) }}</small></div>
+    <div class="bk-who">
+      <b>{{ b.name }}</b><br><a href="tel:{{ b.phone|replace(' ', '') }}">{{ b.phone }}</a> · <a href="mailto:{{ b.email }}">{{ b.email }}</a>
+      <p class="muted"><a href="/admin/listings/{{ b.listing_id }}">{{ b.title }}</a>{% if b.area %} · {{ b.area }}{% endif %}</p>
+      {% if b.message %}<p class="pre small">{{ b.message }}</p>{% endif %}
+      {% if b.lead_id %}<a class="small" href="/admin/leads/{{ b.lead_id }}">Lead record →</a>{% endif %}
+    </div>
+    <form class="bk-act" method="post" action="/admin/bookings/{{ b.id }}">
+      {{ m.csrf_field() }}<input type="hidden" name="back" value="/admin/bookings?show={{ show }}">
+      {{ m.pill(bstatuses[b.status], 'st-' ~ b.status) }}
+      <select name="status" aria-label="Change status">{% for k, v in bstatuses.items() %}<option value="{{ k }}"{% if k == b.status %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+      <label class="c small"><input type="checkbox" name="notify" value="1" checked> Email the client if confirmed or cancelled</label>
+      <button class="btn sm" type="submit">Update</button>
+    </form>
+  </article>
+{% endfor %}
+</div>
+{% else %}<div class="card empty"><p>No {{ 'upcoming' if show == 'upcoming' else 'past' }} inspections.</p></div>{% endif %}
+{% endblock %}

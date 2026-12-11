@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body_class %}page-calc{% endblock %}
+{% block main %}
+<header class="phead" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Calculator</span></nav>
+    <div class="phead-row">
+      <div>
+        <h1 class="ptitle">What will it <em>cost each month?</em></h1>
+        <p class="ploc">Estimate a mortgage repayment or an off-plan payment plan in seconds.</p>
+      </div>
+      {% include "_currency.html" %}
+    </div>
+  </div>
+</header>
+<section class="sec pbody">
+  <div class="wrap narrow">
+    {% set calc_price = price %}{% set calc_mode = mode %}
+    {% include "_calc.html" %}
+    <div class="calc-help">
+      <div><h2 class="h3">Mortgage</h2><p>You pay a deposit, and a lender pays the rest. You repay the loan with interest in equal monthly amounts over the term. Lenders in Nigeria usually ask for a deposit of 20–30% and proof of steady income.</p></div>
+      <div><h2 class="h3">Payment plan</h2><p>On off-plan developments you pay a deposit to secure your home, then spread the balance over the build, usually interest-free. Every plan is written into your contract before you pay.</p></div>
+      <div><h2 class="h3">Buying from abroad?</h2><p>Switch the currency above to see figures in dollars or pounds. You always pay in naira, into BD Ventures' corporate account only.</p></div>
+    </div>
+    <div class="more"><a class="btn" href="/properties">SEE PROPERTIES <svg><use href="#arrow"/></svg></a> <a class="btn ghost" href="#contact">TALK TO AN ADVISOR</a></div>
+  </div>
+</section>
+{% include "_contact.html" %}
+{% endblock %}

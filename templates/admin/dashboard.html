@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}{% block title %}Dashboard{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head">
+  <div><h1>Dashboard</h1><p class="sub">Your website at a glance: new enquiries, viewings and conversations.</p></div>
+  <a class="btn gold" href="/admin/listings/new"><svg class="i"><use href="#i-plus"/></svg>New listing</a>
+</div>
+{% if stats.chats_waiting %}<a class="flash live" href="/admin/chats?only=waiting"><span><b>{{ stats.chats_waiting }} visitor{{ 's are' if stats.chats_waiting != 1 else ' is' }} waiting for a reply in the chat.</b> Open the conversation →</span></a>{% endif %}
+{% if stats.samples %}<div class="flash warn">{{ stats.samples }} sample listing{{ 's' if stats.samples != 1 }} from the website design {{ 'are' if stats.samples != 1 else 'is' }} still live. Edit or delete {{ 'them' if stats.samples != 1 else 'it' }} under <a href="/admin/listings">Listings</a> once you add your real properties.</div>{% endif %}
+<div class="tiles">
+  <a class="tile t-blue" href="/admin/leads?status=new"><span class="ti"><svg class="i"><use href="#i-inbox"/></svg></span><div><b>{{ stats.new_leads }}</b><span class="l">New leads</span><small>{{ stats.leads_30 }} in the last 30 days</small></div><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+  <a class="tile t-amber" href="/admin/bookings"><span class="ti"><svg class="i"><use href="#i-cal"/></svg></span><div><b>{{ stats.upcoming }}</b><span class="l">Upcoming inspections</span><small>{{ counts.bookings }} waiting for confirmation</small></div><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+  <a class="tile t-gold" href="/admin/listings"><span class="ti"><svg class="i"><use href="#i-home"/></svg></span><div><b>{{ stats.listings }}</b><span class="l">Live listings</span><small>{{ stats.drafts }} draft{{ 's' if stats.drafts != 1 }}</small></div><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+  <a class="tile t-green" href="/admin/chats"><span class="ti"><svg class="i"><use href="#i-chat"/></svg></span><div><b>{{ stats.chats_7 }}</b><span class="l">Chats this week</span><small>{{ stats.alerts }} email alert subscriber{{ 's' if stats.alerts != 1 }}</small></div><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+</div>
+<div class="cols">
+  <section class="card">
+    <div class="card-h"><h2><span class="ic"><svg class="i"><use href="#i-inbox"/></svg></span>Latest leads</h2><a href="/admin/leads">All leads <svg class="i" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a></div>
+    {% if leads %}<table class="tbl"><tbody>
+      {% for l in leads %}<tr class="rowlink" data-href="/admin/leads/{{ l.id }}"><td><a href="/admin/leads/{{ l.id }}"><b>{{ l.name or 'Visitor' }}</b></a><br><small class="muted">{{ l.property or l.interest or l.message[:60] }}</small></td><td>{{ m.pill(l.source) }}</td><td>{{ m.pill(l.status, 'st-' ~ l.status) }}</td><td class="r muted small">{{ m.when(l.created_at) }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="muted">No leads yet. Enquiries, inspection requests and chat leads appear here.</p>{% endif %}
+  </section>
+  <section class="card">
+    <div class="card-h"><h2><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>Upcoming inspections</h2><a href="/admin/bookings">All <svg class="i" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a></div>
+    {% if upcoming %}<table class="tbl"><tbody>
+      {% for b in upcoming %}<tr><td><b>{{ b.day }} · {{ b.time }}</b><br><small class="muted">{{ b.title }}</small></td><td>{{ b.name }}<br><small class="muted">{{ b.phone }}</small></td><td>{{ m.pill(b.status, 'st-' ~ b.status) }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="muted">No inspections booked.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

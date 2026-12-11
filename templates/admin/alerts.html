@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}{% block title %}Email alerts{% endblock %}
+{% import "admin/_m.html" as m with context %}
+{% block content %}
+<div class="head"><h1>Email alerts</h1></div>
+<p class="muted">Visitors who saved a search. When you publish a listing that matches, they get one email about it. Each email has an unsubscribe link.</p>
+{% if rows %}
+<table class="tbl list">
+  <thead><tr><th>Email</th><th>Search</th><th>State</th><th>Sent</th><th>Since</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.email }}</td><td>{{ r.label }}</td>
+    <td>{% if not r.active %}{{ m.pill('Unsubscribed') }}{% elif not r.confirmed %}{{ m.pill('Awaiting confirmation', 'warn') }}{% else %}{{ m.pill('Active', 'st-qualified') }}{% endif %}</td>
+    <td>{{ r.sent }}</td><td class="muted">{{ m.when(r.created_at) }}</td>
+    <td><form method="post" action="/admin/alerts/{{ r.id }}/delete">{{ m.csrf_field() }}<button class="mini danger" data-confirm="Delete this alert?">Delete</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<div class="card empty"><p>No one has saved a search yet. Visitors can do it from the Properties page.</p></div>{% endif %}
+{% endblock %}
