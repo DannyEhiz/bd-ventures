@@ -119,10 +119,10 @@
 
       {% if featured %}
       <div class="ptools rv">
-        <div class="filters" role="group" aria-label="Filter properties">
+        {% if filter_buttons %}<div class="filters" role="group" aria-label="Filter properties">
           <button type="button" data-f="all" aria-pressed="true">ALL</button>
           {% for key, label in filter_buttons %}<button type="button" data-f="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
-        </div>
+        </div>{% else %}<span></span>{% endif %}
         {% include "_currency.html" %}
       </div>
 

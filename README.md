@@ -106,7 +106,7 @@ Copy `.env.example` to `.env` and fill it in. `.env` is never served to visitors
 | Key | What it is |
 | --- | --- |
 | `ADMIN_PASSWORD` | The password for the admin panel (10+ characters). |
-| `OPENAI-KEY` | Your OpenAI API key. Turns the AI answers on. Without it, chat messages go straight to the team. |
+| `OPENAIKEY` | Your OpenAI API key. Turns the AI answers on. Without it, chat messages go straight to the team. |
 | `OPENAI_MODEL` | Optional. Default `gpt-4.1-mini`. |
 | `EMAIL` | The inbox that receives enquiries, inspection requests and chat leads. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | The mailbox the site sends from. **No email is sent without these.** Enquiries are still saved in the admin panel. |
@@ -161,7 +161,7 @@ sudo -u bdventures mkdir -p data
 
 ```
 ADMIN_PASSWORD=...
-OPENAI-KEY=...
+OPENAIKEY=...
 EMAIL=properties.bdventures@gmail.com
 SMTP_HOST=... SMTP_USER=... SMTP_PASS=...
 SITE_URL=https://properties.bdventuresltd.com
@@ -270,7 +270,7 @@ After launch:
 **Phone notifications (ntfy):** install the free **ntfy** app (Android or iPhone), tap **+** and subscribe to the topic in `NTFY_TOPIC`. You'll get an **urgent** alert when a visitor asks for a human (or BD Assistant hands one over), an urgent alert for each new message until you reply (then high priority), at most one a minute per chat, and a **quiet** notification when someone starts an AI chat. Tap it to open the conversation (set `SITE_URL` so the link works on your phone). In the app, allow the topic to override Do Not Disturb so urgent alerts always sound. `python manage.py notify-test` sends a test. Every other visitor action alerts you too: **inspection bookings** (urgent), **enquiries** and **leads BD Assistant collects** (high), property-alert sign-ups, confirmations and cancellations, and a visitor switching back to the AI (quiet). Topics on ntfy.sh are readable by anyone who knows the name, so use a long, hard-to-guess one; alerts include the visitor's name and what they asked, and phone numbers and email addresses are removed, even ones typed into a message.
 
 Every conversation is saved until you delete it. When a visitor leaves a phone or email, a lead is created too, so they also appear under **Leads**.
-If `OPENAI-KEY` is missing, every chat message goes straight to the team.
+If `OPENAIKEY` is missing, every chat message goes straight to the team.
 
 ## The AI assistant
 

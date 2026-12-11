@@ -55,14 +55,14 @@ def published_testimonials() -> list[dict]:
 
 @router.get("/")
 async def home(request: Request):
-    featured = listings.featured(9)
+    featured = listings.featured()
     keys = {p["k"] for p in featured}
     buttons = [(k, v) for k, v in (("sale", "FOR SALE"), ("rent", "TO RENT"), ("offplan", "OFF-PLAN"), ("commercial", "COMMERCIAL")) if k in keys]
     projects, testimonials = published_projects(), published_testimonials()
     order = ["about", "properties", "services", "process", "why"] + (["projects"] if projects else []) + \
             (["testimonials"] if testimonials else []) + ["faq", "contact"]
     return await render(request, "index.html", {
-        "featured": featured, "filter_buttons": buttons if len(buttons) > 1 else [],
+        "featured": featured, "filter_buttons": buttons if len(buttons) > 1 and len(featured) > 3 else [],
         "projects": projects, "testimonials": testimonials, "nums": section_numbers(order), "org_ld": org_ld(request),
     }, title="BD Ventures — Ground worth building on", description=HOME_DESC, path="/", home=True)
 

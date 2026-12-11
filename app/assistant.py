@@ -196,7 +196,7 @@ RUN = {"get_price_index": npc.get_price_index, "search_listings": npc.search_lis
 
 
 def api_key() -> str:
-    return os.environ.get("OPENAI-KEY") or os.environ.get("OPENAI_KEY") or os.environ.get("OPENAI_API_KEY") or ""
+    return os.environ.get("OPENAIKEY") or os.environ.get("OPENAI_KEY") or os.environ.get("OPENAI_API_KEY") or ""
 
 
 async def _openai(body: dict) -> dict:

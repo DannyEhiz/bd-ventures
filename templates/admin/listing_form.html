@@ -18,7 +18,7 @@
       {{ m.field('property_type', 'Property type', l.property_type, hint='e.g. Detached duplex, Penthouse, Office floor', attrs='list="types"') }}
     </div>
     <datalist id="types"><option>Detached house</option><option>Semi-detached duplex</option><option>Terrace</option><option>Villa</option><option>Penthouse</option><option>Apartment</option><option>Maisonette</option><option>Office space</option><option>Retail</option><option>Plot of land</option></datalist>
-    <div class="row">{{ m.check('featured', 'Feature on the homepage', l.featured) }} {{ m.field('sort', 'Order', l.sort or 0, 'number', 'Lower shows first', cls='tiny') }}</div>
+    <div class="row">{{ m.check('featured', 'Feature on the homepage', l.featured) }} {{ m.field('sort', 'Order', l.sort or 0, 'number', 'The homepage shows 3 featured listings, lowest number first', cls='tiny') }}</div>
   </section>
 
   <section class="card">
@@ -86,7 +86,7 @@
 </form>
 
 {% if l.id %}
-{{ m.images('listing', l.id, photos, 'photo', 'Photos', 'The first photo is the cover. Upload JPG, PNG or WebP up to 20 MB each; they are resized for the web and location data is removed.') }}
+{{ m.images('listing', l.id, photos, 'photo', 'Photos', 'The first photo is the cover: it is the picture shown on the homepage, in search results and in link previews. Click Cover under any photo to make it the cover. Upload JPG, PNG or WebP up to 20 MB each; they are resized for the web and location data is removed.') }}
 {{ m.images('listing', l.id, plans, 'floorplan', 'Floor plans', 'Upload each floor as an image. The file name becomes the caption (e.g. "Ground floor").') }}
 <section class="card danger-zone">
   <div class="card-h"><h2>Delete listing</h2></div>

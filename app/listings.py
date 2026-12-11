@@ -165,7 +165,12 @@ def cards(rows: list[dict]) -> list[dict]:
     return [card(r, covers.get(r["id"])) for r in rows]
 
 
-def featured(limit: int = 9) -> list[dict]:
+HOME_COUNT = 3   # how many listings the homepage shows
+
+
+def featured(limit: int = HOME_COUNT) -> list[dict]:
+    """The homepage selection: listings ticked "Feature on the homepage" first (lowest Order first),
+    topped up with the newest published listings when fewer than `limit` are ticked."""
     rows = db.q(f"""SELECT * FROM listings WHERE status IN ({','.join('?' * len(PUBLIC_STATUSES))})
                     ORDER BY featured DESC, (status IN ('sold','let')), sort, COALESCE(published_at, created_at) DESC
                     LIMIT ?""", *PUBLIC_STATUSES, limit)

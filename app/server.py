@@ -47,7 +47,7 @@ async def lifespan(_app):
     email = ("dry run (printed, not sent)" if mailer._dry_run() and mailer.configured()
              else "on" if mailer.configured() else "OFF (add EMAIL and SMTP_* to .env)")
     print(f"BD Ventures site running at http://localhost:{port}")
-    print(f"  AI chat:  {'on' if api_key() else 'OFF (add OPENAI-KEY to .env)'}")
+    print(f"  AI chat:  {'on' if api_key() else 'OFF (add OPENAIKEY to .env)'}")
     print(f"  Email:    {email}")
     print(f"  Database: {db.describe()}")
     print(f"  Phone:    {notify.describe()}")

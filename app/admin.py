@@ -155,8 +155,10 @@ async def listing_list(request: Request):
     rows = db.q("SELECT * FROM listings" + (" WHERE status = ?" if st in listings.STATUSES else "") +
                 " ORDER BY (status = 'draft') DESC, updated_at DESC", *([st] if st in listings.STATUSES else []))
     covers = listings.covers_for([r["id"] for r in rows])
+    on_home = {p["id"] for p in listings.featured()}
     for r in rows:
         r["cover"] = covers.get(r["id"])
+        r["on_home"] = r["id"] in on_home
         r["price_text"] = listings.price_label(r)["text"]
         r["loc"] = listings.location(r)
     return page(request, "listings.html", {"rows": rows, "st": st}, u)

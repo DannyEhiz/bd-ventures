@@ -17,7 +17,7 @@ if __name__ == "__main__":
         sys.exit(1)
     uvicorn.run(
         "app.server:app",
-        host=os.environ.get("HOST", "127.0.0.1"),
+        host=os.environ.get("HOST", "0.0.0.0"),
         port=int(os.environ.get("PORT") or 4200),
         reload=os.environ.get("RELOAD", "").lower() == "true",
         proxy_headers=False,  # app/server.py reads X-Forwarded-For itself when TRUST_PROXY is set

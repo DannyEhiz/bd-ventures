@@ -3,6 +3,7 @@
 {% block content %}
 <div class="head"><h1>Listings</h1><a class="btn gold" href="/admin/listings/new"><svg class="i"><use href="#i-plus"/></svg>New listing</a></div>
 <nav class="tabs"><a href="/admin/listings"{% if not st %} aria-current="page"{% endif %}>All</a>{% for k, v in statuses.items() %}<a href="?status={{ k }}"{% if st == k %} aria-current="page"{% endif %}>{{ v.split(' (')[0] }}</a>{% endfor %}</nav>
+<p class="muted">The homepage shows 3 listings: the ones ticked <b>Feature on the homepage</b>, lowest <b>Order</b> first. Each shows its cover photo, which you choose under Photos on the listing.</p>
 {% if rows %}
 <table class="tbl list">
   <thead><tr><th></th><th>Property</th><th>Offer</th><th>Price</th><th>Status</th><th>Updated</th></tr></thead>
@@ -10,7 +11,7 @@
   {% for l in rows %}
   <tr class="rowlink" data-href="/admin/listings/{{ l.id }}">
     <td class="thumb">{% if l.cover %}<img src="{{ l.cover.url|replace('-960.', '-480.') }}" alt="">{% else %}<span class="noimg">No photo</span>{% endif %}</td>
-    <td><a href="/admin/listings/{{ l.id }}"><b>{{ l.title }}</b></a>{% if l.featured %} {{ m.pill('Featured', 'gold') }}{% endif %}{% if l.is_sample %} {{ m.pill('Sample', 'warn') }}{% endif %}<br><small class="muted">{{ l.loc }}{% if l.property_type %} · {{ l.property_type }}{% endif %}</small></td>
+    <td><a href="/admin/listings/{{ l.id }}"><b>{{ l.title }}</b></a>{% if l.on_home %} {{ m.pill('On homepage', 'gold') }}{% elif l.featured %} {{ m.pill('Featured', '') }}{% endif %}{% if l.is_sample %} {{ m.pill('Sample', 'warn') }}{% endif %}<br><small class="muted">{{ l.loc }}{% if l.property_type %} · {{ l.property_type }}{% endif %}</small></td>
     <td>{{ offers[l.offer] }}</td>
     <td>{{ l.price_text }}</td>
     <td>{{ m.pill(statuses[l.status].split(' (')[0], 'st-' ~ l.status) }}</td>
